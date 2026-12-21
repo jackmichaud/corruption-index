@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Civic Ledger · Review desk</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="review.css" />
+
+    <script defer src="review.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap mast">
+        <a class="brand" href="/"
+          ><svg
+            viewBox="0 0 40 40"
+            width="36"
+            height="36"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              d="M1 13 20 3l19 10v2H1zm3 4h32v2H4zm0 15h32v2H4zm-3 4h38v2H1zM6 20h5v10H6zm11.5 0h5v10h-5zM29 20h5v10h-5z"
+            />
+            <circle cx="20" cy="10" r="2" fill="white" /></svg
+          >Civic Ledger</a
+        >
+        <nav aria-label="Workspace">
+          <a href="#queue" id="navQueue">Review queue</a>
+          <a href="#records" id="navRecords">Source records</a>
+          <a href="/">Dashboard ↗</a>
+        </nav>
+        <a class="outline download" href="/api/export">Export approved ↓</a>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="kicker">
+        <div class="eyebrow">
+          <span class="rule"></span>House pilot · Local workspace
+        </div>
+        <span id="progress"></span>
+      </div>
+      <div id="warning" role="alert" hidden></div>
+      <section id="queue">
+        <div class="desk">
+          <section class="panel left">
+            <h2>Review queue <span id="amount"></span></h2>
+            <input
+              id="searchQ"
+              type="search"
+              placeholder="Search claims or members"
+              aria-label="Search claims or members"
+            />
+            <div class="pair">
+              <select id="status" aria-label="Filter by decision">
+                <option value="">All statuses</option>
+                <option>Pending</option>
+                <option>Needs evidence</option>
+                <option>Approved</option>
+                <option>Rejected</option>
+              </select>
+              <select id="kind" aria-label="Claim type">
+                <option value="">All types</option>
+              </select>
+            </div>
+            <div id="items"></div>
+          </section>
+          <section class="panel" id="evidence" aria-live="polite"></section>
+          <section id="work">
+            <form id="decision" class="panel">
+              <h2>Decision</h2>
+              <label
+                >Reviewer<input
+                  id="reviewer"
+                  required
+                  autocomplete="off"
+                  maxlength="80"
+                  placeholder="Your name or initials"
+              /></label>
+              <fieldset>
+                <legend>Does the evidence support this claim?</legend>
+                <label
+                  ><input
+                    type="radio"
+                    name="verdict"
+                    value="Approved"
+                    required
+                  />Approve</label
+                >
+                <label
+                  ><input
+                    type="radio"
+                    name="verdict"
+                    value="Needs evidence"
+                  />Needs evidence</label
+                >
+                <label
+                  ><input
+                    type="radio"
+                    name="verdict"
+                    value="Rejected"
+                  />Reject</label
+                >
+                <label
+                  ><input
+                    type="radio"
+                    name="verdict"
+                    value="Pending"
+                  />Reopen</label
+                >
+              </fieldset>
+              <label
+                >Review note<textarea
+                  id="reason"
+                  required
+                  maxlength="2000"
+                  placeholder="Cite the page or row and explain your decision."
+                ></textarea>
+              </label>
+              <button class="primary">Save decision</button>
+              <small
+                >Decisions stay local. Approval adds a claim to the export
+                only.</small
+              >
+            </form>
+            <section id="history" class="panel"></section>
+          </section>
+        </div>
+      </section>
+      <section id="records" hidden>
+        <div class="panel">
+          <div class="toolbar">
+            <h2>Source records</h2>
+            <input
+              type="search"
+              id="look"
+              placeholder="Payee, member, date or reference"
+              aria-label="Search spending records"
+            /><select id="channel" aria-label="Record channel">
+              <option value="">All channels</option>
+              <option>Campaign</option>
+              <option>Office</option>
+            </select>
+          </div>
+          <p>
+            Office dates reflect system entry. Campaign memo rows provide
+            context and can duplicate reported spending. Select a row to inspect
+            it or send it for review.
+          </p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Member</th>
+                  <th>Payee & purpose</th>
+                  <th>Channel</th>
+                  <th>Amount</th>
+                  <th>Review</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="pager">
+            <button class="outline" id="prev">← Previous</button
+            ><span id="range"></span
+            ><button class="outline" id="next">Next →</button>
+          </div>
+        </div>
+      </section>
+      <div id="notice" role="status" hidden></div>
+    </main>
+    <dialog aria-label="Source record"></dialog>
+  </body>
+</html>

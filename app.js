@@ -194,31 +194,7 @@ function directory() {
   render();
 }
 
-const details = {
-  10067693: [
-    ["Elko Mains LLC", "Spouse", 2],
-    ["Greenbrier Enterprises LLC", "Spouse", 2],
-    ["Armadale Properties LLC", "Spouse", 4],
-    ["Hoggle Ridge Properties LLC", "Member", 4],
-    ["Shirleys Dacha LLC", "Spouse", 4],
-  ],
-  10067381: [
-    ["Alford Image Group LLC", "Member", 1],
-    ["Mark Alford Designs LLC", "Member", 1],
-    ["Mark Allen Alford, P.C.", "Member", 1],
-  ],
-  10071878: [
-    ["RAWA Leasing Equipment", "Member", 4],
-    ["1015 Broad Street LLC", "Member", 4],
-    ["R.W. Allen & Associates, Inc.", "Spouse", 7],
-    ["Champions Retreat Cottage LLC", "Spouse", 7],
-  ],
-  10066620: [
-    ["High Street Insurance Partners", "Spouse", 1],
-    ["Bam Development LLC", "Spouse", 1],
-    ["ANP Properties", "Spouse", 1],
-  ],
-};
+const { details } = annotations;
 const mentions = members.flatMap((m) =>
   (details[m.doc] || []).map(([name, role, page], i) => ({
     name,
@@ -256,7 +232,7 @@ function amendment() {
     "Disclosure amendment",
     `<p>Jake Auchincloss · 2024 annual disclosure · Schedule A</p>
  <div class="switch">${button("old", "Original · May 2025")}${button("new", "Amended · Apr 2026")}</div><div id="changes" aria-live="polite"></div>
- <p>The two additional entries describe unvested shares linked to spouse compensation. Both versions already identify the issuer. The amendment carries no misconduct points.</p>`,
+ <p>${annotations.amendment}</p>`,
   );
   function view(updated) {
     for (const k of ["old", "new"])
@@ -353,10 +329,10 @@ function casePage(key) {
  ${link(fec(22), "Verify both entries in the FEC bulk ZIP")}
  ${eventLine("Aug 13, 2023", "Original annual filing", "The business name was absent from the extracted text. " + link(clerk("10055651", 2, 2022), "2022 annual report"))}
  ${eventLine("Feb 22, 2024", "Proprietor role added", "The member reported no compensation for the role. " + link(clerk("10056813", 2, 2022), "Schedule E · p. 2"))}
- ${eventLine("Nov 19, 2026", "Committee adopts reproval", "The committee identified the company as member-owned. It found campaign finance violations and attributed the Liberty 1776 violations to inattention. It found no evidence of knowing or willful omission from the disclosure. " + link(report, "Committee report · introduction and findings"))}
+ ${eventLine("Nov 19, 2026", "Committee adopts reproval", annotations.nehls + "  " + link(report, "Committee report · introduction and findings"))}
  <h3>Outside the 2024 decision window</h3><p>The adoption date controls eligibility. The payments and amendment earn no points. Exact ownership start and end dates were not independently verified here.</p>`
      : `
- ${eventLine("June 5, 2024", "Committee report submitted", "The committee identified a campaign recordkeeping violation. It found no clear pattern of misspending, recognized cooperation and corrective steps, and concluded that a sanction was unwarranted. " + link(huizenga, "Committee report · p. 10"))}
+ ${eventLine("June 5, 2024", "Committee report submitted", annotations.huizenga + "  " + link(huizenga, "Committee report · p. 10"))}
  <h3>No qualifying findings in the records reviewed.</h3><p>This lapse alone does not establish an improper advantage under the pilot rubric.</p>`
  }</article></div>`;
 }
