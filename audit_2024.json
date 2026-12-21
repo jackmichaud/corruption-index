@@ -1,0 +1,40 @@
+{
+  "sha256": {
+    "JAN-MAR-2024-SOD-DETAIL-GRID-FINAL.csv": "7798af5224b7ef57c2213306148b526576a83a620a103c2111d944d35e6c0137",
+    "APRIL-JUNE-2024-SOD-DETAIL-GRID-FINAL.csv": "6bcd5502d65b380c99ba0fc4b12fac7c5b5ca54ea80764e05a3ad86ad846f8db",
+    "JULY-SEPTEMBER_2024_SOD_DETAIL_GRID-FINAL.csv": "aa40e4b46b62ef9feb5128639905550245ee267b00e85039441a75278565bcf3",
+    "OCTOBER-DECEMBER-2024-SOD-DETAIL-GRID-FINAL.csv": "84f1ec2a455cac598d800ffbb0b08c229919b62b73b1d37b4c8e1d68869df22c",
+    "2024FD.zip": "a8f3ad88626618ccb332d26730bd55fd6ae4b606b9dad6deaf798dd14cb1b503",
+    "ccl24.zip": "4163ac221c7f55ecec16ae83ee6a9810d696124c873b7b6eb24c5f3ffb9f2f4d",
+    "oppexp24.zip": "388f29401cad5951fe73cd2f02654b611fd29a3fa8f2f6c2f2b03900f600aa46"
+  },
+  "clerk": {
+    "O": {
+      "2025": 371,
+      "2024": 1
+    },
+    "A": {
+      "2026": 75,
+      "2025": 31,
+      "2024": 36
+    }
+  },
+  "house": {
+    "rows": 305517,
+    "label_hits": 0,
+    "date_strings_differ": 304940,
+    "33707": 94723,
+    "negative": 5365,
+    "control_adobe": 1976,
+    "blank_id": 94927,
+    "0000033707": 27807,
+    "distinct_labels_for_two_id_formats": 26732
+  },
+  "fec": {
+    "rows": 501845,
+    "label_hits": 0,
+    "memo_x": 109925,
+    "control_adobe": 1082,
+    "negative": 2549
+  }
+}
